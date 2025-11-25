@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Unit 2 - Servlets</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+  </head>
+  <body>
+    <header>UNIT 2 — SERVLETS & DYNAMIC WEB PROGRAMMING</header>
+
+    <div class="navbar">
+      <a href="#" onclick="goBack()">⬅ Back to Home</a>
+    </div>
+
+    <div class="container">
+      <!-- image of topics -->
+      <div class="box">
+        <h2>Unit 2 Topics (visual)</h2>
+        <p>
+            <pre><code>
+          Topics list image Steps to run servlet
+          1. HTTP Servlet GenericServlet
+          2.Servlet Interface HTML. 
+          3.Servlet Example Servlet. 
+          4.MySQL Example
+          5.Online Order Example Servlets Example Servlet
+          6.HTML Example Reading
+          7.data from client and giving response to client:
+          </code></pre>
+        </p>
+      </div>
+
+      <!-- 1. Steps to run servlet -->
+      <div class="box">
+        <h2>Steps to run a Servlet</h2>
+        <pre>
+1. Install JDK and an IDE (NetBeans/Eclipse/IntelliJ).
+2. Install Apache Tomcat (or any servlet container) and configure in IDE.
+3. Create Dynamic Web Project (or Web Application).
+4. Add servlet class under src (package).
+5. Add web.xml or use @WebServlet annotation.
+6. Build and deploy (Run on Server -> choose Tomcat).
+7. Access servlet via URL: http://localhost:8080/YourApp/YourServlet
+    </pre
+        >
+        <h4>Sample web.xml (optional)</h4>
+        <pre>
+&lt;web-app&gt;
+  &lt;servlet&gt;
+    &lt;servlet-name&gt;HelloServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.example.HelloServlet&lt;/servlet-class&gt;
+  &lt;/servlet&gt;
+  &lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;HelloServlet&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/hello&lt;/url-pattern&gt;
+  &lt;/servlet-mapping&gt;
+&lt;/web-app&gt;
+    </pre
+        >
+        <h4>Output</h4>
+        <pre>
+Follow steps and open:
+http://localhost:8080/YourApp/hello
+(Access done by: Thanishma)
+    </pre
+        >
+      </div>
+
+      <!-- 2. HTTP Servlet -->
+      <div class="box">
+        <h2>HTTP Servlet — Example</h2>
+
+        <h3>Java Servlet code (HttpServlet, doGet)</h3>
+        <pre>
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class HelloServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+        out.println("&lt;html&gt;&lt;body&gt;");
+        out.println("&lt;h2&gt;Hello from HelloServlet&lt;/h2&gt;");
+        out.println("&lt;p&gt;Displayed by: Thanishma (Thani)&lt;/p&gt;");
+        out.println("&lt;/body&gt;&lt;/html&gt;");
+    }
+}
+    </pre
+        >
+
+        <h4>web.xml mapping (if not using annotation)</h4>
+        <pre>
+&lt;servlet&gt;
+  &lt;servlet-name&gt;HelloServlet&lt;/servlet-name&gt;
+  &lt;servlet-class&gt;HelloServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+  &lt;servlet-name&gt;HelloServlet&lt;/servlet-name&gt;
+  &lt;url-pattern&gt;/hello&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
+    </pre
+        >
+
+        <h4>Sample Output (in browser)</h4>
+        <pre>
+Hello from HelloServlet
+Displayed by: Thanishma (Thani)
+    </pre
+        >
+      </div>
+
+      <!-- 3. GenericServlet -->
+      <div class="box">
+        <h2>GenericServlet — Example</h2>
+
+        <h3>Java code (GenericServlet)</h3>
+        <pre>
+import java.io.*;
+import javax.servlet.*;
+
+public class MyGenericServlet extends GenericServlet {
+    public void service(ServletRequest req, ServletResponse res)
+            throws ServletException, IOException {
+        res.setContentType("text/plain");
+        PrintWriter out = res.getWriter();
+        out.println("Hello from GenericServlet");
+        out.println("Served by: Thanishma");
+    }
+}
+    </pre
+        >
+
+        <h4>Note</h4>
+        <pre>
+- GenericServlet is protocol-independent; HttpServlet is protocol-specific (HTTP).
+- For web apps use HttpServlet in most cases.
+    </pre
+        >
+
+        <h4>Sample Output</h4>
+        <pre>
+Hello from GenericServlet
+Served by: Thanishma
+    </pre
+        >
+      </div>
+
+      <!-- 4. Servlet interface -->
+      <div class="box">
+        <h2>Servlet Interface — Minimal Example</h2>
+
+        <h3>Java code (implements Servlet)</h3>
+        <pre>
+import java.io.*;
+import javax.servlet.*;
+
+public class MinimalServlet implements Servlet {
+    ServletConfig config;
+    public void init(ServletConfig config) { this.config = config; }
+    public ServletConfig getServletConfig() { return this.config; }
+    public void service(ServletRequest req, ServletResponse res)
+            throws ServletException, IOException {
+        res.setContentType("text/plain");
+        PrintWriter out = res.getWriter();
+        out.println("Minimal servlet implementation");
+        out.println("By: Thanishma");
+    }
+    public String getServletInfo() { return "MinimalServlet"; }
+    public void destroy() {}
+}
+    </pre
+        >
+
+        <h4>Output</h4>
+        <pre>
+Minimal servlet implementation
+By: Thanishma
+    </pre
+        >
+      </div>
+
+      <!-- 5. HTML-Servlet Example -->
+      <div class="box">
+        <h2>HTML &amp; Servlet Example (Form submits to servlet)</h2>
+
+        <h3>HTML (form.html)</h3>
+        <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h2&gt;Login Form&lt;/h2&gt;
+  &lt;form method="post" action="login"&gt;
+    Username: &lt;input name="username" /&gt;&lt;br&gt;
+    Password: &lt;input type="password" name="password" /&gt;&lt;br&gt;
+    &lt;input type="submit" value="Login" /&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+    </pre
+        >
+
+        <h3>Servlet (LoginServlet.java)</h3>
+        <pre>
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class LoginServlet extends HttpServlet {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        String user = req.getParameter("username");
+        String pass = req.getParameter("password");
+
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+
+        if("thani".equals(user) && "123".equals(pass)) {
+            out.println("&lt;h3&gt;Login Successful&lt;/h3&gt;");
+            out.println("&lt;p&gt;Welcome, " + user + " (Thanishma)&lt;/p&gt;");
+        } else {
+            out.println("&lt;h3&gt;Login Failed&lt;/h3&gt;");
+        }
+    }
+}
+    </pre
+        >
+
+        <h4>Sample Output (after submit)</h4>
+        <pre>
+Login Successful
+Welcome, thani (Thanishma)
+    </pre
+        >
+      </div>
+
+      <!-- 6. Servlet-MySQL Example -->
+      <div class="box">
+        <h2>Servlet &amp; MySQL Example (Insert + Display)</h2>
+
+        <h3>SQL</h3>
+        <pre>
+CREATE DATABASE IF NOT EXISTS webapp;
+USE webapp;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  email VARCHAR(100)
+);
+    </pre
+        >
+
+        <h3>HTML form (userForm.html)</h3>
+        <pre>
+&lt;form method="post" action="userAdd"&gt;
+  Name: &lt;input name="name" /&gt;&lt;br&gt;
+  Email: &lt;input name="email" /&gt;&lt;br&gt;
+  &lt;input type="submit" value="Add User" /&gt;
+&lt;/form&gt;
+    </pre
+        >
+
+        <h3>Servlet (UserAddServlet.java)</h3>
+        <pre>
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.sql.*;
+
+public class UserAddServlet extends HttpServlet {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        String name = req.getParameter("name");
+        String email = req.getParameter("email");
+
+        try {
+            Class.forName("com.mysql.jdbc.Driver");
+            Connection con = DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/webapp", "root", "");
+
+            PreparedStatement ps = con.prepareStatement(
+                "INSERT INTO users (name,email) VALUES (?,?)"
+            );
+            ps.setString(1, name);
+            ps.setString(2, email);
+            ps.executeUpdate();
+            ps.close();
+            con.close();
+
+            resp.setContentType("text/html");
+            PrintWriter out = resp.getWriter();
+            out.println("&lt;h3&gt;User added successfully&lt;/h3&gt;");
+            out.println("&lt;p&gt;Added by Thanishma&lt;/p&gt;");
+        } catch (Exception e) {
+            throw new ServletException(e);
+        }
+    }
+}
+    </pre
+        >
+
+        <h4>Sample Output (in browser)</h4>
+        <pre>
+User added successfully
+Added by Thanishma
+    </pre
+        >
+      </div>
+
+      <!-- 7. Online order example -->
+      <div class="box">
+        <h2>Online Order Example (simple)</h2>
+
+        <h3>order.html</h3>
+        <pre>
+&lt;form method="post" action="order"&gt;
+  Product: &lt;input name="product" /&gt;&lt;br&gt;
+  Quantity: &lt;input name="qty" type="number" /&gt;&lt;br&gt;
+  &lt;input type="submit" value="Place Order" /&gt;
+&lt;/form&gt;
+    </pre
+        >
+
+        <h3>OrderServlet.java</h3>
+        <pre>
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class OrderServlet extends HttpServlet {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        String product = req.getParameter("product");
+        int qty = Integer.parseInt(req.getParameter("qty"));
+
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+        out.println("&lt;h3&gt;Order Placed&lt;/h3&gt;");
+        out.println("&lt;p&gt;Product: " + product + "&lt;br&gt;Quantity: " + qty + "&lt;/p&gt;");
+        out.println("&lt;p&gt;Processed by: Thanishma&lt;/p&gt;");
+    }
+}
+    </pre
+        >
+
+        <h4>Sample Output</h4>
+        <pre>
+Order Placed
+Product: Mobile
+Quantity: 2
+Processed by: Thanishma
+    </pre
+        >
+      </div>
+
+      <!-- 8. Servlets example (multiple) -->
+      <div class="box">
+        <h2>Multiple Servlets Example</h2>
+        <p>Example shows two servlets mapped to different URLs</p>
+
+        <h3>Servlet A (TimeServlet)</h3>
+        <pre>
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.util.Date;
+
+public class TimeServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        resp.setContentType("text/plain");
+        PrintWriter out = resp.getWriter();
+        out.println("Current server time: " + new Date());
+        out.println("Served by: Thani");
+    }
+}
+    </pre
+        >
+
+        <h3>Servlet B (HelloNameServlet)</h3>
+        <pre>
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class HelloNameServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        String name = req.getParameter("name");
+        if (name == null) name = "Guest";
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+        out.println("&lt;h3&gt;Hello " + name + "&lt;/h3&gt;");
+        out.println("&lt;p&gt;From: Thanishma&lt;/p&gt;");
+    }
+}
+    </pre
+        >
+
+        <h4>Sample Output</h4>
+        <pre>
+Current server time: Tue Jul 28 10:00:00 IST 2025
+Served by: Thani
+
+and
+
+Hello John
+From: Thanishma
+    </pre
+        >
+      </div>
+
+      <!-- 9. Servlet - HTML example (GET with query string) -->
+      <div class="box">
+        <h2>Servlet — HTML Example (GET request)</h2>
+
+        <h3>HTML link</h3>
+        <pre>
+&lt;a href="greet?name=Thani"&gt;Greet Me&lt;/a&gt;
+    </pre
+        >
+
+        <h3>GreetServlet</h3>
+        <pre>
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class GreetServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        String name = req.getParameter("name");
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+        out.println("&lt;h2&gt;Hello " + (name == null ? "Guest" : name) + "&lt;/h2&gt;");
+        out.println("&lt;p&gt;Greeting by: Thanishma&lt;/p&gt;");
+    }
+}
+    </pre
+        >
+
+        <h4>Sample Output</h4>
+        <pre>
+Hello Thani
+Greeting by: Thanishma
+    </pre
+        >
+      </div>
+
+      <!-- 10. Reading data from client and giving response -->
+      <div class="box">
+        <h2>
+          Reading data from client &amp; sending response (doPost example)
+        </h2>
+
+        <h3>contact.html</h3>
+        <pre>
+&lt;form method="post" action="contact"&gt;
+  Name: &lt;input name="name" /&gt;&lt;br&gt;
+  Message: &lt;textarea name="msg"&gt;&lt;/textarea&gt;&lt;br&gt;
+  &lt;input type="submit" value="Send" /&gt;
+&lt;/form&gt;
+    </pre
+        >
+
+        <h3>ContactServlet.java</h3>
+        <pre>
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class ContactServlet extends HttpServlet {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        String name = req.getParameter("name");
+        String msg = req.getParameter("msg");
+
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+        out.println("&lt;h3&gt;Message Received&lt;/h3&gt;");
+        out.println("&lt;p&gt;Name: " + name + "&lt;br&gt;Message: " + msg + "&lt;/p&gt;");
+        out.println("&lt;p&gt;Response prepared by: Thanishma&lt;/p&gt;");
+    }
+}
+    </pre
+        >
+
+        <h4>Sample Output</h4>
+        <pre>
+Message Received
+Name: Thani
+Message: I have an assignment
+Response prepared by: Thanishma
+    </pre
+        >
+      </div>
+
+      <!-- Additional notes -->
+      <div class="box">
+        <h2>Additional Notes & Tips</h2>
+        <ul>
+          <li>
+            Place servlet classes inside the correct package and build WAR if
+            deploying.
+          </li>
+          <li>
+            For JDBC inside servlets: avoid long DB connections for each request
+            in production — use connection pooling (DataSource).
+          </li>
+          <li>
+            Always close PreparedStatement, ResultSet, and Connection in finally
+            block or use try-with-resources.
+          </li>
+          <li>
+            If using Tomcat 9+ and MySQL Connector/J 8.x use driver
+            <code>com.mysql.cj.jdbc.Driver</code> and add timezone parameter if
+            needed.
+          </li>
+        </ul>
+        <p>
+          All example outputs above use your name:
+          <strong>Thanishma / Thani</strong>.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
